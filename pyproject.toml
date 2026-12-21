@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "exdream"
+version = "2.0.0"
+description = "Local evidence retrieval with a keyword CLI and a stdio MCP server"
+readme = "README.md"
+requires-python = ">=3.12"
+license = {file = "LICENSE"}
+dependencies = []
+
+[project.scripts]
+exdream = "rag.cli:main"
+exdream-mcp = "rag.mcp:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["rag"]
+namespaces = false
